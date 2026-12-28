@@ -1,0 +1,40 @@
+{
+  "background_color": "#ffffff",
+  "description": "Try out Artifacts created by Claude users",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Claude Artifact",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Claude Artifact",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://claude.ai/images/artifact-icons/cards/artifact.png",
+      "type": "image/png",
+      "sizes": "1200x630",
+      "isSquare": false,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 1200,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://claude.ai/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "48x48",
+      "isSquare": true,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 48,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}

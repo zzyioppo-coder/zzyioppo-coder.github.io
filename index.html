@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6f78">
+<title>لعبة الذاكرة</title>
+<meta name="claude:search" content="لعبة ذاكرة بالكروت باللغة العربية. يقلب اللاعب كارتين ويدوّر على المتشابهين، بثلاث مستويات وعدّاد للمحاولات والوقت. Memory match card game.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e4f1ee;--ink:#14343b;--back:#1f6f78;--dot:#3f8d93;--face:#fff;--hit:#ffd166}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10262b;--ink:#e4f1ee;--back:#2b7f86;--dot:#4a9da2;--face:#1d3b42;--hit:#8a6a14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10262b;--ink:#e4f1ee;--back:#2b7f86;--dot:#4a9da2;--face:#1d3b42;--hit:#8a6a14}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',sans-serif;text-align:center}
+main{max-width:420px;margin:auto;padding:16px}
+h1{margin:0 0 8px;font-size:2rem}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.lv button{background:none;border:2px solid var(--back);border-radius:99px;padding:2px 16px;margin:2px}
+.lv button[aria-pressed=true]{background:var(--back);color:#fff}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.c{aspect-ratio:3/4;border:0;border-radius:12px;font-size:2rem;padding:0;background:radial-gradient(var(--dot) 25%,transparent 27%) 0 0/14px 14px var(--back)}
+.c.up{background:var(--face);animation:f .25s}
+.c.ok{background:var(--hit)}
+@keyframes f{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.c.up{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>لعبة الذاكرة</h1>
+<div class="lv"><button data-n="6">سهل</button> <button data-n="8">متوسط</button> <button data-n="10">صعب</button></div>
+<p id="info" aria-live="polite"></p>
+<div id="board"></div>
+<p class="lv"><button id="again">العب من الأول</button></p>
+</main>
+<script>
+const all=['🦊','🐢','🦋','🐙','🦁','🐸','🦉','🐳','🐝','🦄'];
+let n=6,open=[],found,moves,sec,timer,wait;
+const $=id=>document.getElementById(id);
+const show=()=>$('info').textContent=found===n?`مبروك! كسبت في ${moves} محاولة و${sec} ثانية 🎉`:`المحاولات: ${moves}  |  الوقت: ${sec} ثانية`;
+function start(){
+  clearInterval(timer);clearTimeout(wait);timer=null;open=[];found=moves=sec=0;
+  const d=[...all.slice(0,n),...all.slice(0,n)];
+  for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+  $('board').replaceChildren(...d.map(v=>{const b=document.createElement('button');b.className='c';b.setAttribute('aria-label','كارت مقلوب');b.onclick=()=>flip(b,v);return b}));
+  document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+  show();
+}
+function flip(b,v){
+  if(open.length===2||b.textContent)return;
+  timer??=setInterval(()=>{sec++;show()},1000);
+  b.textContent=v;b.setAttribute('aria-label',v);b.classList.add('up');open.push(b);
+  if(open.length<2)return;
+  moves++;
+  if(open[0].textContent===v){open.forEach(c=>c.classList.add('ok'));open=[];if(++found===n)clearInterval(timer)}
+  else wait=setTimeout(()=>{open.forEach(c=>{c.textContent='';c.classList.remove('up');c.setAttribute('aria-label','كارت مقلوب')});open=[]},800);
+  show();
+}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;start()});
+$('again').onclick=start;
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
