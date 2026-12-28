@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.zzyioppo_coder.twa",
+        "sha256_cert_fingerprints": ["D4:34:1A:D5:CC:D4:E9:3D:19:AE:C6:04:D4:F0:01:82:14:66:D0:E6:96:B0:A8:8D:FC:A4:3D:B3:BC:97:01:EF"]
+      }
+    }]
